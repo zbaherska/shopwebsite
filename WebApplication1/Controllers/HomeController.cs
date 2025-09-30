@@ -18,7 +18,16 @@ namespace WebApplication1.Controllers
             return View();
         }
 
+        public IActionResult AdminPanel()
+        {
+            return View();
+        }
+
         public IActionResult Privacy()
+        {
+            return View();
+        }
+        public IActionResult Products()
         {
             return View();
         }
