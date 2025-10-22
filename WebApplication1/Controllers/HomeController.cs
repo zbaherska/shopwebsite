@@ -26,14 +26,22 @@ namespace WebApplication1.Controllers
             return View();
         }
 
-        public IActionResult Delete(int id)
-        {
-            return RedirectToAction("AdminPanel");
-        }
-
         public IActionResult AdminPanel()
         {
-            return View();
+            return View(products);
+        }
+
+        public IActionResult Delete(int id)
+        {
+            // delete logic
+            var item = products.Find(x => x.Id == id);
+
+            if (item == null)
+                return NotFound(); // 404
+
+            products.Remove(item);
+
+            return RedirectToAction("AdminPanel");
         }
 
         public IActionResult Privacy()
